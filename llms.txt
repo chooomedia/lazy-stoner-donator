@@ -30,11 +30,11 @@
 
 ## What This Page Contains
 
-- 97 wishlist, action and editorial cards for Cannachris (count is generated into JSON-LD `numberOfItems` by `scripts/build-schema.mjs`).
+- 107 wishlist, action and editorial cards for Cannachris (count is generated into JSON-LD `numberOfItems` by `scripts/build-schema.mjs`).
 - Amazon/product wishes with provenance fields and affiliate-safe URLs.
 - Selected SuppleMinds wishes from OpenMind Market (Simon Ruane's shop), linking directly to openmind.market. No affiliate partnership exists as of 2026-07-28; cards are voluntary support.
 - Editorial blog cards linking to current cannachris.de articles (Ärztetag 2026, ÄKN transparency, EKOCAN evaluation, Art. 5 GG). No article content is reproduced; the canonical full texts live on cannachris.de.
-- Social-wish cards for kindness, transparency, digital courage, foodsharing, DKMS, blood donation, volunteering, democracy, neighborhood help and cannabis education.
+- Social-wish cards for kindness, transparency, digital courage, foodsharing, DKMS, blood donation, volunteering, democracy, neighborhood help, cannabis education and recent social creatives.
 - Campaign/support cards for ÄKN transparency, Cannabis Social Club approval, and DHV support.
 - WebP image metadata for social/action cards: alt text, title, caption, keywords and intent.
 - Open Graph and Twitter Card metadata for social sharing.
