@@ -5,7 +5,7 @@
 [![Content: JSON Driven](https://img.shields.io/badge/content-JSON%20driven-2f6f3e)](https://github.com/chooomedia/lazy-stoner-donator/blob/lazy-stoner-donator/wishlist-products.json)
 [![Site: lsd.cannachris.de](https://img.shields.io/badge/site-lsd.cannachris.de-4b8f5a)](https://lsd.cannachris.de/)
 
-Static wishlist frontend for Cannachris. The page presents 86 support cards: product wishes, gifted/open states, social-wish actions, campaign support cards, donation links, share actions, image SEO metadata, and JSON-LD structured data.
+Static wishlist frontend for Cannachris. The page presents 107 support cards: product wishes, gifted/open states, social-wish actions, campaign support cards, donation links, share actions, image SEO metadata, and JSON-LD structured data.
 
 Live site: [lsd.cannachris.de](https://lsd.cannachris.de/)
 Default branch: `lazy-stoner-donator`
