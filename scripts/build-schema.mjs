@@ -78,10 +78,10 @@ const WEBSITE = {
 const SOCIAL_PROFILES = [
   "https://cannachris.de/",
   "https://www.instagram.com/c4nnachris/",
-  "https://www.tiktok.com/@cann4chris",
+  "https://www.tiktok.com/@c4nnachris",
   "https://www.twitch.tv/c4nnachris",
-  "https://x.com/chooom",
-  "https://www.youtube.com/channel/UCD3wuH5mUzr5el3KNZM9fOw",
+  "https://x.com/c4nnachris",
+  "https://www.youtube.com/@c4nnachris",
   "https://www.facebook.com/c4nnachris",
 ];
 
