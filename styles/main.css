@@ -726,10 +726,11 @@ h2 {
     margin: 0 auto 0 0;
 }
 
-.footer-partner-notice {
+.footer-closing {
     width: 100%;
     margin: 0;
-    font-size: 0.85rem;
+    font-size: 0.9rem;
+    line-height: 1.5;
     opacity: 0.92;
 }
 
