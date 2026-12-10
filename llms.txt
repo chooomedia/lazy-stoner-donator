@@ -7,7 +7,7 @@
 - Creator/brand: Cannachris (public persona, no private real-world data published here)
 - Main website: https://cannachris.de/
 - This project: Lazy Stoner Donator, https://lsd.cannachris.de/
-- Profiles: https://www.instagram.com/c4nnachris/ | https://www.tiktok.com/@cann4chris | https://www.twitch.tv/c4nnachris | https://x.com/chooom | https://www.youtube.com/channel/UCD3wuH5mUzr5el3KNZM9fOw | https://www.facebook.com/c4nnachris
+- Profiles: https://www.instagram.com/c4nnachris/ | https://www.tiktok.com/@c4nnachris | https://www.twitch.tv/c4nnachris | https://x.com/c4nnachris | https://www.youtube.com/@c4nnachris | https://www.facebook.com/c4nnachris
 - The same entity data is published as JSON-LD (Organization + Person with sameAs) in index.html and en/index.html.
 
 ## Canonical URLs
