@@ -577,6 +577,12 @@ h2 {
     background: #fff0ed;
 }
 
+.wishlist-partner-notice {
+    margin: 0 0 clamp(1rem, 2vw, 1.5rem);
+    font-size: 0.9rem;
+    color: var(--color-muted);
+}
+
 .wishlist-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(245px, 1fr));
@@ -718,6 +724,13 @@ h2 {
 
 .footer-inner p {
     margin: 0 auto 0 0;
+}
+
+.footer-partner-notice {
+    width: 100%;
+    margin: 0;
+    font-size: 0.85rem;
+    opacity: 0.92;
 }
 
 .footer-inner a {
