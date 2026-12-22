@@ -448,9 +448,8 @@ a.button:hover {
 }
 
 /* Die Suche sitzt rechtsbündig vor dem CTA und wächst geöffnet
-   nach links auf. Der Toggle übernimmt Look und Höhe der bestehenden
-   Header-Buttons (weiches Grün wie "Mehr über Chris", Radius und
-   Höhe wie der CTA-Pill). */
+   nach links auf. Der Toggle ist ein echter button-secondary wie
+   "Mehr über Chris" im Hero, nur mit Such-Icon und ohne Text. */
 .nav-search {
     display: inline-flex;
     align-items: center;
@@ -458,31 +457,9 @@ a.button:hover {
     margin-left: auto;
 }
 
-.nav-search__toggle {
-    min-height: 40px;
-    padding: 0.55rem 0.78rem;
-    border: 0;
-    color: var(--color-primary-dark);
-    background: var(--color-primary-soft);
-}
-
-.nav-search__toggle i {
-    font-size: 0.85em;
-}
-
-/* Geoeffnet zeigt der Toggle nur noch das Symbol, das Label weicht
-   dem wachsenden Input. */
-.nav-search.is-open .nav-search__label {
-    display: none;
-}
-
-.nav-search.is-open .nav-search__toggle {
-    padding-inline: 0.7rem;
-}
-
 .nav-search__input {
     width: 0;
-    min-height: 40px;
+    min-height: 46px;
     opacity: 0;
     padding: 0;
     border: 1px solid transparent;
@@ -498,7 +475,7 @@ a.button:hover {
 .nav-search.is-open .nav-search__input {
     width: clamp(150px, 26vw, 260px);
     opacity: 1;
-    padding: 0.45rem 0.85rem;
+    padding: 0.55rem 0.9rem;
     border-color: rgba(19, 137, 14, 0.28);
     pointer-events: auto;
 }
@@ -520,16 +497,6 @@ a.button:hover {
 }
 
 @media (max-width: 560px) {
-    /* Auf schmalen Screen bleibt nur das Symbol, das Label weicht
-       dem Input. */
-    .nav-search__label {
-        display: none;
-    }
-
-    .nav-search__toggle {
-        padding-inline: 0.65rem;
-    }
-
     /* Auf schmalen Screen weicht der CTA der offenen Suche, damit
        Toggle und Input nebeneinander Platz haben. */
     .nav-search.is-open+.nav-cta {
