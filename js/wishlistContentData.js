@@ -59,6 +59,7 @@ window.birthdayWishlistContent = {
         "navCtaTitle": "Zur Wunschliste springen"
     },
     "search": {
+        "buttonLabel": "Suche",
         "toggleAria": "Suche öffnen",
         "toggleTitle": "Wunschliste durchsuchen",
         "closeAria": "Suche schließen",

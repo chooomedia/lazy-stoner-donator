@@ -198,7 +198,11 @@
             const search = data.search || {};
             const searchToggle = searchRoot.querySelector('.nav-search__toggle');
             const searchInput = searchRoot.querySelector('.nav-search__input');
+            const searchLabel = searchRoot.querySelector('.nav-search__label');
             const isOpen = searchToggle && searchToggle.getAttribute('aria-expanded') === 'true';
+            if (searchLabel && search.buttonLabel) {
+                searchLabel.textContent = search.buttonLabel;
+            }
             if (searchToggle) {
                 const label = isOpen ? (search.closeAria || search.toggleAria) : (search.toggleAria || search.toggleTitle);
                 const title = isOpen ? (search.closeTitle || search.toggleTitle) : (search.toggleTitle || search.toggleAria);

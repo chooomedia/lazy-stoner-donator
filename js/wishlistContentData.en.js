@@ -59,6 +59,7 @@ window.birthdayWishlistContentEn = {
         "navCtaTitle": "Jump to the wishlist"
     },
     "search": {
+        "buttonLabel": "Search",
         "toggleAria": "Search",
         "toggleTitle": "Search the wishlist",
         "closeAria": "Close search",
