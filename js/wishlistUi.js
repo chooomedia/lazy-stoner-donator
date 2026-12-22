@@ -193,6 +193,32 @@
             navCta.setAttribute('title', hero.navCtaTitle || hero.primaryCtaTitle || navCta.textContent);
         }
 
+        const searchRoot = document.querySelector('.nav-search');
+        if (searchRoot) {
+            const search = data.search || {};
+            const searchToggle = searchRoot.querySelector('.nav-search__toggle');
+            const searchInput = searchRoot.querySelector('.nav-search__input');
+            const isOpen = searchToggle && searchToggle.getAttribute('aria-expanded') === 'true';
+            if (searchToggle) {
+                const label = isOpen ? (search.closeAria || search.toggleAria) : (search.toggleAria || search.toggleTitle);
+                const title = isOpen ? (search.closeTitle || search.toggleTitle) : (search.toggleTitle || search.toggleAria);
+                if (label) {
+                    searchToggle.setAttribute('aria-label', label);
+                }
+                if (title) {
+                    searchToggle.setAttribute('title', title);
+                }
+            }
+            if (searchInput) {
+                if (search.placeholder) {
+                    searchInput.setAttribute('placeholder', search.placeholder);
+                }
+                if (search.inputAria) {
+                    searchInput.setAttribute('aria-label', search.inputAria);
+                }
+            }
+        }
+
         const heroEyebrow = document.querySelector('.hero .eyebrow');
         if (heroEyebrow) {
             heroEyebrow.textContent = hero.eyebrow || heroEyebrow.textContent;

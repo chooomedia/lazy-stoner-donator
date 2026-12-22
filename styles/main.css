@@ -447,6 +447,98 @@ a.button:hover {
     text-decoration: none;
 }
 
+.nav-search {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.nav-search__toggle {
+    width: 42px;
+    height: 42px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(19, 137, 14, 0.28);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.72);
+    color: var(--color-primary);
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: background 160ms ease, border-color 160ms ease;
+}
+
+.nav-search__toggle:hover,
+.nav-search__toggle:focus-visible {
+    background: rgba(19, 137, 14, 0.12);
+    border-color: rgba(19, 137, 14, 0.45);
+}
+
+.nav-search__input {
+    width: 0;
+    min-height: 42px;
+    opacity: 0;
+    padding: 0;
+    border: 1px solid transparent;
+    border-radius: 999px;
+    background: #fff;
+    color: var(--color-text);
+    font-family: inherit;
+    font-size: 0.9rem;
+    transition: width 200ms ease, opacity 160ms ease, padding 200ms ease;
+    pointer-events: none;
+}
+
+.nav-search.is-open .nav-search__input {
+    width: clamp(150px, 26vw, 260px);
+    opacity: 1;
+    padding: 0.55rem 1rem;
+    border-color: rgba(19, 137, 14, 0.28);
+    pointer-events: auto;
+}
+
+.nav-search__input:focus-visible {
+    outline: 3px solid rgba(19, 137, 14, 0.35);
+    outline-offset: 2px;
+}
+
+.nav-search__input::-webkit-search-cancel-button {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 0.85rem;
+    height: 0.85rem;
+    cursor: pointer;
+    background: var(--color-primary);
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 3.5l9 9m0-9l-9 9' stroke='%23000' stroke-width='2.2' stroke-linecap='round' fill='none'/%3E%3C/svg%3E") center / contain no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 3.5l9 9m0-9l-9 9' stroke='%23000' stroke-width='2.2' stroke-linecap='round' fill='none'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+@media (max-width: 560px) {
+    .nav-search__toggle {
+        width: 38px;
+        height: 38px;
+    }
+
+    /* Auf schmalen Screen weicht der CTA der offenen Suche, damit
+       Toggle und Input nebeneinander Platz haben. */
+    .nav-search.is-open+.nav-cta {
+        display: none;
+    }
+}
+
+/* Offene Suche hält den Header im Mobile-Feed sichtbar und blendet die
+   Filter-Chips aus, die sonst stattdessen oben andocken. */
+body.search-active.is-mobile-feed-scrolled .site-header {
+    opacity: 1;
+    pointer-events: auto;
+    transform: none;
+}
+
+body.search-active.is-mobile-feed-scrolled .wishlist-section .section-heading {
+    opacity: 0;
+    pointer-events: none;
+}
+
 .hero {
     min-height: calc(74vh - var(--header-height));
     display: grid;
@@ -2462,7 +2554,6 @@ a.button,
         gap: 0.65rem;
         min-height: 50px;
         opacity: 1;
-        pointer-events: auto;
         transform: none;
         transition: none;
         align-self: center;

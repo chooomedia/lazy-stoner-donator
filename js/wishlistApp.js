@@ -45,6 +45,12 @@ document.addEventListener('DOMContentLoaded', () => {
     let activeFilter = 'all';
     let visibleProducts = [];
     let activeObserver = null;
+
+    const searchRoot = document.querySelector('.nav-search');
+    const searchToggle = document.getElementById('nav-search-toggle');
+    const searchInput = document.getElementById('nav-search-input');
+    let activeQuery = '';
+    let searchDebounceFrame = null;
     const locale = window.WishlistUi.resolveInitialLocale();
     let wishlistContent = window.WishlistUi.fallbackForLocale(locale);
 
@@ -174,21 +180,67 @@ document.addEventListener('DOMContentLoaded', () => {
         return arrangedProducts.concat(standardProducts.slice(standardIndex));
     }
 
+    function normalizeSearchText(value) {
+        const lowered = String(value || '').toLowerCase();
+        const expanded = lowered
+            .replace(/ä/g, 'ae')
+            .replace(/ö/g, 'oe')
+            .replace(/ü/g, 'ue')
+            .replace(/ß/g, 'ss');
+        const stripped = lowered.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+        return { expanded, stripped };
+    }
+
+    function productSearchHaystack(product) {
+        const parts = [
+            product.title,
+            product.description,
+            product.audienceLabel,
+            product.byline,
+            Array.isArray(product.imageKeywords) ? product.imageKeywords.join(' ') : ''
+        ];
+        return normalizeSearchText(parts.filter(Boolean).join(' '));
+    }
+
+    function matchesActiveQuery(product) {
+        if (!activeQuery) {
+            return true;
+        }
+
+        const haystack = productSearchHaystack(product);
+        return activeQuery
+            .split(/\s+/)
+            .filter(Boolean)
+            .every((token) => {
+                const normalizedToken = normalizeSearchText(token);
+                return haystack.expanded.includes(normalizedToken.expanded)
+                    || haystack.stripped.includes(normalizedToken.stripped);
+            });
+    }
+
     function getFilteredProducts() {
+        const searchedProducts = visibleProducts.filter(matchesActiveQuery);
+
         if (activeFilter === 'gifted') {
-            return visibleProducts.filter((product) => product.status === 'gifted');
+            return searchedProducts.filter((product) => product.status === 'gifted');
         }
 
         if (activeFilter === 'wishlist') {
-            return arrangeProductsForMosaic(visibleProducts.filter((product) => product.status !== 'gifted'));
+            return arrangeProductsForMosaic(searchedProducts.filter((product) => product.status !== 'gifted'));
         }
 
-        return arrangeProductsForMosaic(visibleProducts);
+        return arrangeProductsForMosaic(searchedProducts);
     }
 
     function getStatusText(rendered, total) {
         if (total === 0) {
             return (wishlistContent.wishlist && wishlistContent.wishlist.empty) || (locale === 'en' ? 'No matching wishes found.' : 'Keine passenden Wünsche gefunden.');
+        }
+
+        if (activeQuery) {
+            const template = (wishlistContent.search && wishlistContent.search.statusResults)
+                || (locale === 'en' ? '{count} results for "{query}"' : '{count} Treffer für "{query}"');
+            return template.replace('{count}', rendered).replace('{query}', activeQuery);
         }
 
         if (rendered < total) {
@@ -320,6 +372,105 @@ document.addEventListener('DOMContentLoaded', () => {
             renderProductsProgressively(getFilteredProducts());
         });
     });
+
+    function setSearchOpen(isOpen) {
+        if (!searchRoot || !searchToggle || !searchInput) {
+            return;
+        }
+
+        searchRoot.classList.toggle('is-open', isOpen);
+        searchToggle.setAttribute('aria-expanded', String(isOpen));
+        document.body.classList.toggle('search-active', isOpen);
+
+        const icon = searchToggle.querySelector('i');
+        if (icon) {
+            icon.classList.toggle('fa-search', !isOpen);
+            icon.classList.toggle('fa-times', isOpen);
+        }
+
+        const search = wishlistContent.search || {};
+        if (isOpen) {
+            if (search.closeAria) {
+                searchToggle.setAttribute('aria-label', search.closeAria);
+            }
+            if (search.closeTitle) {
+                searchToggle.setAttribute('title', search.closeTitle);
+            }
+            searchInput.focus();
+            return;
+        }
+
+        if (search.toggleAria) {
+            searchToggle.setAttribute('aria-label', search.toggleAria);
+        }
+        if (search.toggleTitle) {
+            searchToggle.setAttribute('title', search.toggleTitle);
+        }
+    }
+
+    function closeSearch() {
+        if (!searchInput) {
+            return;
+        }
+
+        searchInput.value = '';
+        window.clearTimeout(searchDebounceFrame);
+
+        if (activeQuery) {
+            activeQuery = '';
+            renderProductsProgressively(getFilteredProducts());
+        }
+
+        setSearchOpen(false);
+        if (searchToggle) {
+            searchToggle.focus();
+        }
+    }
+
+    function scrollToWishlistForSearch() {
+        const section = document.getElementById('wishlist');
+        if (!section) {
+            return;
+        }
+
+        const rect = section.getBoundingClientRect();
+        const isAlreadyVisible = rect.top < window.innerHeight * 0.5 && rect.bottom > 0;
+        if (!isAlreadyVisible) {
+            section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+    }
+
+    if (searchToggle && searchInput) {
+        searchToggle.addEventListener('click', () => {
+            const isOpen = searchRoot.classList.contains('is-open');
+            if (isOpen) {
+                closeSearch();
+                return;
+            }
+            setSearchOpen(true);
+        });
+
+        searchInput.addEventListener('input', () => {
+            window.clearTimeout(searchDebounceFrame);
+            searchDebounceFrame = window.setTimeout(() => {
+                const wasEmpty = !activeQuery;
+                activeQuery = searchInput.value.trim();
+
+                if (wasEmpty && activeQuery) {
+                    scrollToWishlistForSearch();
+                }
+
+                renderProductsProgressively(getFilteredProducts());
+            }, 150);
+        });
+
+        searchInput.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape') {
+                event.preventDefault();
+                closeSearch();
+            }
+        });
+    }
 
     window.addEventListener('hashchange', () => {
         if (!scrollToHashTarget('smooth')) {

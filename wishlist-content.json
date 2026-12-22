@@ -58,6 +58,15 @@
         "navCta": "Geschenk aussuchen",
         "navCtaTitle": "Zur Wunschliste springen"
     },
+    "search": {
+        "toggleAria": "Suche öffnen",
+        "toggleTitle": "Wunschliste durchsuchen",
+        "closeAria": "Suche schließen",
+        "closeTitle": "Suche schließen und alle Wünsche anzeigen",
+        "inputAria": "Wünsche durchsuchen",
+        "placeholder": "Wunsch suchen…",
+        "statusResults": "{count} Treffer für \"{query}\""
+    },
     "wishlist": {
         "eyebrow": "Wunschliste",
         "title": "Wähle etwas, das Aufklärung leichter macht.",

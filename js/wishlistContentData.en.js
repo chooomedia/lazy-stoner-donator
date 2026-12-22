@@ -58,6 +58,15 @@ window.birthdayWishlistContentEn = {
         "navCta": "Pick a gift",
         "navCtaTitle": "Jump to the wishlist"
     },
+    "search": {
+        "toggleAria": "Search",
+        "toggleTitle": "Search the wishlist",
+        "closeAria": "Close search",
+        "closeTitle": "Close search and show all wishes",
+        "inputAria": "Search the wishlist",
+        "placeholder": "Search for a wish…",
+        "statusResults": "{count} results for \"{query}\""
+    },
     "wishlist": {
         "eyebrow": "Wishlist",
         "title": "Choose something that makes education easier.",
