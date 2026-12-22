@@ -434,16 +434,19 @@ a.button:hover {
     outline: none;
 }
 
+/* Gleiche Maße wie die Hero-Buttons und der Such-Button: 46px hoch,
+   Font 0.9rem/1, Padding wie die Basis-Button-Regel. */
 .nav-cta {
-    min-height: 42px;
+    min-height: 46px;
     display: inline-flex;
     align-items: center;
     border-radius: 999px;
-    padding: 0.65rem 1rem;
+    padding: 0.8rem 1.2rem;
     color: #fff;
     background: var(--color-primary);
-    font-size: 0.86rem;
+    font-size: 0.9rem;
     font-weight: 800;
+    line-height: 1;
     text-decoration: none;
 }
 
@@ -933,11 +936,6 @@ a.button,
 .brand-logo {
     width: min(92px, 24vw);
     filter: drop-shadow(0 4px 10px rgba(6, 112, 10, 0.16));
-}
-
-.nav-cta {
-    min-height: 36px;
-    padding: 0.55rem 0.78rem;
 }
 
 .hero {
